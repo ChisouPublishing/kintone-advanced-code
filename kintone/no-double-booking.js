@@ -26,7 +26,7 @@
     ['app.record.create.submit', 'app.record.edit.submit', 'app.record.index.edit.submit'],
     async (event) => {
       const { record } = event;
-      if (!record.開始.value || !record.終了.value) {
+      if (!record.使うもの.value || !record.開始.value || !record.終了.value) {
         return event; // 空は、必須の設定が止める
       }
       if (record.終了.value <= record.開始.value) {

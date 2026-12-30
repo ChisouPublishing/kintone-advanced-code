@@ -10,12 +10,29 @@
     if (record.状況.value === '完了') {
       return; // もう完了なら、何もしない
     }
+    if (record.担当者.value.length === 0) {
+      throw new Error('受付の担当者が空です。先に担当者を入れてください。');
+    }
     await kintone.api(url, 'PUT', {
       app: REQUEST_APP,
       id,
       revision: record.$revision.value,
       record: { 状況: { value: '完了' } },
     });
+  };
+
+  // 小窓で知らせ、「OK」が押されるまで待つ
+  const tell = async (message) => {
+    const body = document.createElement('p');
+    body.textContent = message;
+    body.style.margin = '16px 24px';
+    const dialog = await kintone.createDialog({
+      title: '受付を確かめてください',
+      body,
+      showCancelButton: false,
+      showCloseButton: false,
+    });
+    await dialog.show();
   };
 
   kintone.events.on(
@@ -32,8 +49,7 @@
       try {
         await closeRequest(record.受付番号.value);
       } catch (error) {
-        await kintone.showNotification(
-          'ERROR',
+        await tell(
           `報告は保存しました。受付 ${record.受付番号.value} は完了にできませんでした。${error.message}`
         );
       }

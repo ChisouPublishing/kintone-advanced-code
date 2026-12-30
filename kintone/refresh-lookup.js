@@ -59,7 +59,7 @@
         location.reload();
       }
     } catch (error) {
-      await kintone.showNotification('ERROR', `途中で止まりました。もう一度押してください。${error.message}`);
+      await kintone.showNotification('ERROR', `会社名を、全部は取り直せませんでした。${error.message}`);
     }
     button.disabled = false;
   };

@@ -26,15 +26,19 @@
   );
 
   // 保存の前。出ている項目は空を止め、隠れている項目は空にする
-  kintone.events.on(['app.record.create.submit', 'app.record.edit.submit'], (event) => {
-    for (const code of TARGETS) {
-      const field = event.record[code];
-      if (!isContinued(event.record)) {
-        field.value = null;
-      } else if (!field.value) {
-        field.error = '次回に続くときは、入れてください。';
+  kintone.events.on(
+    ['app.record.create.submit', 'app.record.edit.submit', 'app.record.index.edit.submit'],
+    (event) => {
+      for (const code of TARGETS) {
+        const field = event.record[code];
+        if (!isContinued(event.record)) {
+          field.value = null;
+        } else if (!field.value) {
+          field.error = '次回に続くときは、入れてください。';
+          event.error = '保存していません。次回に続くときは、予定日と理由を入れてください。';
+        }
       }
+      return event;
     }
-    return event;
-  });
+  );
 })();
