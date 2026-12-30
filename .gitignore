@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+.sf/
+.sfdx/
+.env
+*token*.txt
