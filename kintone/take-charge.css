@@ -1,0 +1,17 @@
+/* 「担当を引き受ける」ボタンの見た目 */
+.take-charge {
+  height: 40px;
+  margin-left: 16px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 4px;
+  background: #1f5fa8;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.take-charge:disabled {
+  background: #8a97a6;
+  cursor: wait;
+}
