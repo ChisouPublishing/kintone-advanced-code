@@ -16,10 +16,16 @@
       'app.record.detail.show',
       `app.record.create.change.${SWITCH}`,
       `app.record.edit.change.${SWITCH}`,
+      'mobile.app.record.create.show',
+      'mobile.app.record.edit.show',
+      'mobile.app.record.detail.show',
+      `mobile.app.record.create.change.${SWITCH}`,
+      `mobile.app.record.edit.change.${SWITCH}`,
     ],
     (event) => {
+      const app = event.type.startsWith('mobile.') ? kintone.mobile.app : kintone.app;
       for (const code of TARGETS) {
-        kintone.app.record.setFieldShown(code, isContinued(event.record));
+        app.record.setFieldShown(code, isContinued(event.record));
       }
       return event;
     }
@@ -27,7 +33,13 @@
 
   // 保存の前。出ている項目は空を止め、隠れている項目は空にする
   kintone.events.on(
-    ['app.record.create.submit', 'app.record.edit.submit', 'app.record.index.edit.submit'],
+    [
+      'app.record.create.submit',
+      'app.record.edit.submit',
+      'app.record.index.edit.submit',
+      'mobile.app.record.create.submit',
+      'mobile.app.record.edit.submit',
+    ],
     (event) => {
       for (const code of TARGETS) {
         const field = event.record[code];

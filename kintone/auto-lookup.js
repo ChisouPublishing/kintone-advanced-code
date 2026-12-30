@@ -4,7 +4,7 @@
 
   const LOOKUP = '受付番号';
 
-  kintone.events.on('app.record.create.show', (event) => {
+  kintone.events.on(['app.record.create.show', 'mobile.app.record.create.show'], (event) => {
     const field = event.record[LOOKUP];
     if (field.value) {
       field.lookup = true;

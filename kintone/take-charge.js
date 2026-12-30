@@ -16,9 +16,12 @@
       },
     });
 
-  kintone.events.on('app.record.detail.show', (event) => {
+  kintone.events.on(['app.record.detail.show', 'mobile.app.record.detail.show'], (event) => {
     const record = event.record;
-    const space = kintone.app.record.getHeaderMenuSpaceElement();
+    const isMobile = event.type.startsWith('mobile.');
+    const space = isMobile
+      ? kintone.mobile.app.getHeaderSpaceElement()
+      : kintone.app.record.getHeaderMenuSpaceElement();
     const waiting = record.状況.value === '未対応' && record.担当者.value.length === 0;
 
     document.getElementById(BUTTON_ID)?.remove(); // 2 つ並ぶのを防ぐ

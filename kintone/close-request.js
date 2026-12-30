@@ -40,6 +40,8 @@
       'app.record.create.submit.success',
       'app.record.edit.submit.success',
       'app.record.index.edit.submit.success',
+      'mobile.app.record.create.submit.success',
+      'mobile.app.record.edit.submit.success',
     ],
     async (event) => {
       const { record } = event;

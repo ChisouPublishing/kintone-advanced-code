@@ -6,12 +6,12 @@
   const MINUS = ['出庫']; // 残りを減らす区分
 
   // 同じ部品の記録を、全部読む。500 件ずつ、番号の順に進む
-  const readAll = async (part) => {
+  const readAll = async (app, part) => {
     const all = [];
     let lastId = 0;
     for (;;) {
       const { records } = await kintone.api(kintone.api.url('/k/v1/records.json', true), 'GET', {
-        app: kintone.app.getId(),
+        app,
         fields: ['$id', '区分', '数'],
         query: `部品 in ("${part}") and $id > ${lastId} order by $id asc limit ${LIMIT}`,
       });
@@ -26,14 +26,20 @@
   const signed = (record) => Number(record.数.value) * (MINUS.includes(record.区分.value) ? -1 : 1);
 
   kintone.events.on(
-    ['app.record.create.submit', 'app.record.edit.submit', 'app.record.index.edit.submit'],
+    [
+      'app.record.create.submit',
+      'app.record.edit.submit',
+      'app.record.index.edit.submit',
+      'mobile.app.record.create.submit',
+      'mobile.app.record.edit.submit',
+    ],
     async (event) => {
       const { record } = event;
       if (!record.部品.value || !record.数.value) {
         return event; // 空は、必須の設定が止める
       }
       try {
-        const records = await readAll(record.部品.value);
+        const records = await readAll(event.appId, record.部品.value);
         const others = records.filter((r) => r.$id.value !== String(event.recordId));
         const rest = others.reduce((sum, r) => sum + signed(r), 0);
         const before = records.reduce((sum, r) => sum + signed(r), 0); // 保存する前の残り
