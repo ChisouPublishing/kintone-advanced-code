@@ -1,0 +1,20 @@
+{
+  "desktop": {
+    "css": [],
+    "js": [
+      {
+        "file": {
+          "contentType": "text/javascript",
+          "name": "refresh-lookup.js",
+          "size": "2956"
+        },
+        "type": "FILE"
+      }
+    ]
+  },
+  "mobile": {
+    "css": [],
+    "js": []
+  },
+  "scope": "ADMIN"
+}

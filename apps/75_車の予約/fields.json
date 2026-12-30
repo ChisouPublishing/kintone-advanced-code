@@ -1,0 +1,116 @@
+{
+  "properties": {
+    "カテゴリー": {
+      "code": "カテゴリー",
+      "enabled": false,
+      "label": "カテゴリー",
+      "type": "CATEGORY"
+    },
+    "ステータス": {
+      "code": "ステータス",
+      "enabled": false,
+      "label": "ステータス",
+      "type": "STATUS"
+    },
+    "レコード番号": {
+      "code": "レコード番号",
+      "label": "レコード番号",
+      "noLabel": false,
+      "type": "RECORD_NUMBER"
+    },
+    "作成日時": {
+      "code": "作成日時",
+      "label": "作成日時",
+      "noLabel": false,
+      "type": "CREATED_TIME"
+    },
+    "作成者": {
+      "code": "作成者",
+      "label": "作成者",
+      "noLabel": false,
+      "type": "CREATOR"
+    },
+    "作業者": {
+      "code": "作業者",
+      "enabled": false,
+      "label": "作業者",
+      "type": "STATUS_ASSIGNEE"
+    },
+    "使うもの": {
+      "code": "使うもの",
+      "defaultValue": "軽トラック",
+      "label": "使うもの",
+      "noLabel": false,
+      "options": {
+        "軽トラック": {
+          "index": "0",
+          "label": "軽トラック"
+        },
+        "高所作業車": {
+          "index": "1",
+          "label": "高所作業車"
+        }
+      },
+      "required": true,
+      "type": "DROP_DOWN"
+    },
+    "使う人": {
+      "code": "使う人",
+      "defaultValue": "",
+      "expression": "",
+      "hideExpression": false,
+      "label": "使う人",
+      "maxLength": "",
+      "minLength": "",
+      "noLabel": false,
+      "required": true,
+      "type": "SINGLE_LINE_TEXT",
+      "unique": false
+    },
+    "更新日時": {
+      "code": "更新日時",
+      "label": "更新日時",
+      "noLabel": false,
+      "type": "UPDATED_TIME"
+    },
+    "更新者": {
+      "code": "更新者",
+      "label": "更新者",
+      "noLabel": false,
+      "type": "MODIFIER"
+    },
+    "終了": {
+      "code": "終了",
+      "defaultNowValue": false,
+      "defaultValue": "",
+      "label": "終了",
+      "noLabel": false,
+      "required": true,
+      "type": "DATETIME",
+      "unique": false
+    },
+    "行き先": {
+      "code": "行き先",
+      "defaultValue": "",
+      "expression": "",
+      "hideExpression": false,
+      "label": "行き先",
+      "maxLength": "",
+      "minLength": "",
+      "noLabel": false,
+      "required": false,
+      "type": "SINGLE_LINE_TEXT",
+      "unique": false
+    },
+    "開始": {
+      "code": "開始",
+      "defaultNowValue": false,
+      "defaultValue": "",
+      "label": "開始",
+      "noLabel": false,
+      "required": true,
+      "type": "DATETIME",
+      "unique": false
+    }
+  }
+}

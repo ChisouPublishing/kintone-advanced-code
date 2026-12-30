@@ -1,0 +1,176 @@
+{
+  "properties": {
+    "カテゴリー": {
+      "code": "カテゴリー",
+      "enabled": false,
+      "label": "カテゴリー",
+      "type": "CATEGORY"
+    },
+    "ステータス": {
+      "code": "ステータス",
+      "enabled": false,
+      "label": "ステータス",
+      "type": "STATUS"
+    },
+    "レコード番号": {
+      "code": "レコード番号",
+      "label": "レコード番号",
+      "noLabel": false,
+      "type": "RECORD_NUMBER"
+    },
+    "会社名": {
+      "code": "会社名",
+      "defaultValue": "",
+      "expression": "",
+      "hideExpression": false,
+      "label": "会社名",
+      "maxLength": "",
+      "minLength": "",
+      "noLabel": false,
+      "required": false,
+      "type": "SINGLE_LINE_TEXT",
+      "unique": false
+    },
+    "作成日時": {
+      "code": "作成日時",
+      "label": "作成日時",
+      "noLabel": false,
+      "type": "CREATED_TIME"
+    },
+    "作成者": {
+      "code": "作成者",
+      "label": "作成者",
+      "noLabel": false,
+      "type": "CREATOR"
+    },
+    "作業の結果": {
+      "align": "HORIZONTAL",
+      "code": "作業の結果",
+      "defaultValue": "終わった",
+      "label": "作業の結果",
+      "noLabel": false,
+      "options": {
+        "次回に続く": {
+          "index": "1",
+          "label": "次回に続く"
+        },
+        "終わった": {
+          "index": "0",
+          "label": "終わった"
+        }
+      },
+      "required": true,
+      "type": "RADIO_BUTTON"
+    },
+    "作業日": {
+      "code": "作業日",
+      "defaultNowValue": true,
+      "defaultValue": "",
+      "label": "作業日",
+      "noLabel": false,
+      "required": true,
+      "type": "DATE",
+      "unique": false
+    },
+    "作業者": {
+      "code": "作業者",
+      "enabled": false,
+      "label": "作業者",
+      "type": "STATUS_ASSIGNEE"
+    },
+    "依頼内容": {
+      "code": "依頼内容",
+      "defaultValue": "",
+      "label": "依頼内容",
+      "noLabel": false,
+      "required": false,
+      "type": "MULTI_LINE_TEXT"
+    },
+    "受付番号": {
+      "code": "受付番号",
+      "label": "受付番号",
+      "lookup": {
+        "fieldMappings": [
+          {
+            "field": "会社名",
+            "relatedField": "会社名"
+          },
+          {
+            "field": "依頼内容",
+            "relatedField": "依頼内容"
+          }
+        ],
+        "filterCond": "",
+        "lookupPickerFields": [
+          "レコード番号",
+          "会社名"
+        ],
+        "relatedApp": {
+          "app": "69",
+          "code": ""
+        },
+        "relatedKeyField": "レコード番号",
+        "sort": "レコード番号 desc"
+      },
+      "noLabel": false,
+      "required": true,
+      "type": "NUMBER"
+    },
+    "報告": {
+      "code": "報告",
+      "defaultValue": "",
+      "label": "報告",
+      "noLabel": false,
+      "required": true,
+      "type": "MULTI_LINE_TEXT"
+    },
+    "更新日時": {
+      "code": "更新日時",
+      "label": "更新日時",
+      "noLabel": false,
+      "type": "UPDATED_TIME"
+    },
+    "更新者": {
+      "code": "更新者",
+      "label": "更新者",
+      "noLabel": false,
+      "type": "MODIFIER"
+    },
+    "次回の予定日": {
+      "code": "次回の予定日",
+      "defaultNowValue": false,
+      "defaultValue": "",
+      "label": "次回の予定日",
+      "noLabel": false,
+      "required": false,
+      "type": "DATE",
+      "unique": false
+    },
+    "確認": {
+      "code": "確認",
+      "defaultValue": "確認待ち",
+      "label": "確認",
+      "noLabel": false,
+      "options": {
+        "確認待ち": {
+          "index": "0",
+          "label": "確認待ち"
+        },
+        "確認済み": {
+          "index": "1",
+          "label": "確認済み"
+        }
+      },
+      "required": true,
+      "type": "DROP_DOWN"
+    },
+    "続く理由": {
+      "code": "続く理由",
+      "defaultValue": "",
+      "label": "続く理由",
+      "noLabel": false,
+      "required": false,
+      "type": "MULTI_LINE_TEXT"
+    }
+  }
+}

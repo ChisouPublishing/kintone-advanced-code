@@ -1,0 +1,29 @@
+{
+  "desktop": {
+    "css": [],
+    "js": [
+      {
+        "file": {
+          "contentType": "text/javascript",
+          "name": "stock-check.js",
+          "size": "2083"
+        },
+        "type": "FILE"
+      }
+    ]
+  },
+  "mobile": {
+    "css": [],
+    "js": [
+      {
+        "file": {
+          "contentType": "text/javascript",
+          "name": "stock-check.js",
+          "size": "2083"
+        },
+        "type": "FILE"
+      }
+    ]
+  },
+  "scope": "ADMIN"
+}
