@@ -65,6 +65,31 @@ private class KintoneReconcileTest {
     }
 
     @IsTest
+    static void leavesReasonAndKeepsRowsMadeByHand() {
+        insert new KT_Repair__c(Name = '手で作った行');
+        Test.setMock(HttpCalloutMock.class, new Answer(403, '{}'));
+        Test.startTest();
+        System.enqueueJob(new KintoneReconcile());
+        Test.stopTest();
+        Assert.isTrue([SELECT Result__c FROM KT_WebhookLog__c].Result__c.startsWith('NG Kintone から読めませんでした'));
+        Assert.areEqual(1, [SELECT COUNT() FROM KT_Repair__c]);
+    }
+
+    @IsTest
+    static void keepsNewerCopyAndCutsLongText() {
+        insert new KT_Repair__c(Name = '1', ReceiptNo__c = '1', Status__c = '完了', Revision__c = 9);
+        insert new KT_Repair__c(Name = '手で作った行');
+        String longer = '{"$id":{"value":"2"},"$revision":{"value":"1"},"依頼内容":{"value":"' + 'あ'.repeat(5001) + '"}}';
+        Test.setMock(HttpCalloutMock.class, new Answer(200, '{"records":[' + record(1, 2, '対応中') + ',' + longer + ']}'));
+        Test.startTest();
+        KintoneReconcile.run(0);
+        Test.stopTest();
+        Assert.areEqual('完了', [SELECT Status__c FROM KT_Repair__c WHERE ReceiptNo__c = '1'].Status__c);
+        Assert.areEqual(5000, [SELECT Request__c FROM KT_Repair__c WHERE ReceiptNo__c = '2'].Request__c.length());
+        Assert.areEqual(3, [SELECT COUNT() FROM KT_Repair__c]);
+    }
+
+    @IsTest
     static void runsOnSchedule() {
         Test.setMock(HttpCalloutMock.class, new Answer(200, '{"records":[]}'));
         Test.startTest();

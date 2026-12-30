@@ -30,10 +30,12 @@ global without sharing class KintoneWebhook {
         Database.SaveResult saved = Database.insert(log, false, AccessLevel.SYSTEM_MODE);
         if (saved.isSuccess()) {
             System.enqueueJob(new KintoneRepairSync(log.Id, log.RecordId__c));
+        } else if (saved.getErrors()[0].getStatusCode() != StatusCode.DUPLICATE_VALUE) {
+            RestContext.response.statusCode = 500; // 記録できなかった。Kintone のログに失敗と出す
         }
     }
 
-    // 削除のときだけ recordId に、ほかは record の $id に番号が入る
+    // 削除とコメントは recordId に、ほかは record の $id に番号が入る
     private static String recordId(Map<String, Object> body) {
         if (body.containsKey('recordId')) {
             return String.valueOf(body.get('recordId'));

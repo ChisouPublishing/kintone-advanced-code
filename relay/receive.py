@@ -17,7 +17,7 @@ def check(event):
         if event.get("isBase64Encoded"):
             text = base64.b64decode(text).decode()
         body = json.loads(text)
-        # 削除のときだけ recordId に、ほかは record の $id に番号が入る
+        # 削除とコメントは recordId に、ほかは record の $id に番号が入る
         record_id = body.get("recordId") or body["record"]["$id"]["value"]
         if body["app"]["id"] != APP_ID or not record_id.isdecimal():
             return None

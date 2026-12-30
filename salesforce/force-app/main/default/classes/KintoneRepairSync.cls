@@ -53,12 +53,17 @@ public without sharing class KintoneRepairSync implements Queueable, Database.Al
         return new KT_Repair__c(
             ReceiptNo__c = recordId,
             Name = (recordId + ' ' + text(record, '会社名')).left(80),
-            Company__c = text(record, '会社名'),
-            Status__c = text(record, '状況'),
-            Request__c = text(record, '依頼内容'),
+            Company__c = cut(text(record, '会社名'), 255),
+            Status__c = cut(text(record, '状況'), 40),
+            Request__c = cut(text(record, '依頼内容'), 5000),
             DueDate__c = String.isBlank(dueDate) ? null : Date.valueOf(dueDate),
             Revision__c = Decimal.valueOf(text(record, '$revision'))
         );
+    }
+
+    // 写しの項目より長い文字は、入る分だけにする
+    private static String cut(String value, Integer size) {
+        return value == null ? null : value.left(size);
     }
 
     private static String text(Map<String, Object> record, String code) {

@@ -74,6 +74,15 @@ class SyncTest(unittest.TestCase):
             sync.sync("9", lambda _: None, write)
             self.assertEqual(write.call_args.args, ("DELETE", sync.OBJECT + "9"))
 
+    def test_read_not_found(self):
+        env = dict(KINTONE_URL="https://kintone", KINTONE_TOKEN="t")
+        with mock.patch.dict(os.environ, env), mock.patch.object(sync, "call") as call:
+            call.return_value = (404, '{"code": "GAIA_RE01"}')
+            self.assertIsNone(sync.read_kintone("9"))
+            call.return_value = (404, "<html></html>")  # URL の間違いなど。写しは消さない
+            with self.assertRaises(RuntimeError):
+                sync.read_kintone("9")
+
     def test_failure_is_raised(self):
         with self.assertRaises(RuntimeError):
             sync.sync("9", lambda _: RECORD, lambda *_: 503)

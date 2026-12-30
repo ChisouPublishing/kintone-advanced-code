@@ -17,13 +17,21 @@ function onFormSubmit(e) {
 // 届いていない回答を入れ直す。手で実行するか、1 日 1 回動かす
 function resendRecent() {
   const from = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000); // 7 日前から
-  const counts = { 登録した: 0, 登録済み: 0 };
+  const counts = { 登録した: 0, 登録済み: 0, 失敗: 0 };
   FormApp.getActiveForm()
     .getResponses(from)
     .forEach((response) => {
-      counts[send_(response)] += 1;
+      try {
+        counts[send_(response)] += 1;
+      } catch (error) {
+        counts.失敗 += 1; // 1 件が断られても、残りは続ける
+        console.error(error.message);
+      }
     });
   console.log(JSON.stringify(counts));
+  if (counts.失敗 > 0) {
+    throw new Error(`${counts.失敗} 件を登録できませんでした。`); // 失敗の知らせを届けるため
+  }
 }
 
 // 1 件の回答を登録する
@@ -54,12 +62,20 @@ function send_(response) {
     return '登録した';
   }
   const text = answer.getContentText();
-  const errors = JSON.parse(text).errors || {};
-  const messages = errors['record.回答番号.value']?.messages || [];
-  if (messages.some((m) => m.includes('重複'))) {
+  if (isDuplicate_(text)) {
     return '登録済み'; // 同じ回答は 2 度入れない
   }
-  throw new Error(`Kintone に登録できませんでした。${text}`);
+  throw new Error(`Kintone に登録できませんでした。${answer.getResponseCode()} ${text}`);
+}
+
+// 断られた理由が、回答番号の重複かどうか
+function isDuplicate_(text) {
+  try {
+    const messages = JSON.parse(text).errors?.['record.回答番号.value']?.messages || [];
+    return messages.some((m) => m.includes('重複'));
+  } catch (error) {
+    return false; // 混み合っているときなど、JSON ではない答えもある
+  }
 }
 
 // 回答ごとに変わらない番号を作る。回答の ID は長く、重複を禁止した項目（64 文字まで）に入らないので縮める

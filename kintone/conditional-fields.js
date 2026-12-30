@@ -1,0 +1,40 @@
+// 「次回に続く」のときだけ、次回の予定日と続く理由を出す（追加・編集・詳細画面）
+(() => {
+  'use strict';
+
+  const SWITCH = '作業の結果';
+  const SHOW_WHEN = '次回に続く';
+  const TARGETS = ['次回の予定日', '続く理由'];
+
+  const isContinued = (record) => record[SWITCH].value === SHOW_WHEN;
+
+  // 画面を開いたときと、選び直したとき
+  kintone.events.on(
+    [
+      'app.record.create.show',
+      'app.record.edit.show',
+      'app.record.detail.show',
+      `app.record.create.change.${SWITCH}`,
+      `app.record.edit.change.${SWITCH}`,
+    ],
+    (event) => {
+      for (const code of TARGETS) {
+        kintone.app.record.setFieldShown(code, isContinued(event.record));
+      }
+      return event;
+    }
+  );
+
+  // 保存の前。出ている項目は空を止め、隠れている項目は空にする
+  kintone.events.on(['app.record.create.submit', 'app.record.edit.submit'], (event) => {
+    for (const code of TARGETS) {
+      const field = event.record[code];
+      if (!isContinued(event.record)) {
+        field.value = null;
+      } else if (!field.value) {
+        field.error = '次回に続くときは、入れてください。';
+      }
+    }
+    return event;
+  });
+})();

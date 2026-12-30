@@ -23,7 +23,7 @@ def read_kintone(record_id):
     """記録を読む。消えていたら None"""
     url = f"{os.environ['KINTONE_URL']}/k/v1/record.json?app={APP_ID}&id={record_id}"
     status, body = call(url, headers={"X-Cybozu-API-Token": os.environ["KINTONE_TOKEN"]})
-    if status == 404:
+    if status == 404 and "GAIA_RE01" in body:  # その番号の記録がない
         return None
     if status != 200:
         raise RuntimeError(f"Kintone {status}")

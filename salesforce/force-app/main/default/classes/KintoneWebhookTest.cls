@@ -63,6 +63,12 @@ private class KintoneWebhookTest {
     }
 
     @IsTest
+    static void tellsFailureWhenLogIsNotSaved() {
+        Assert.areEqual(500, post(notice('e'.repeat(300), KintoneRepairSync.APP_ID)));
+        Assert.areEqual(0, [SELECT COUNT() FROM KT_WebhookLog__c]);
+    }
+
+    @IsTest
     static void keepsNewerRevision() {
         insert new KT_Repair__c(Name = '5', ReceiptNo__c = '5', Status__c = '完了', Revision__c = 9);
         Test.setMock(HttpCalloutMock.class, new Answer(200, record('対応中', 3)));
