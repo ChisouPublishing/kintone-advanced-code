@@ -44,7 +44,11 @@
           error.code === 'GAIA_CO02'
             ? 'ほかの人が先に直しました。画面を開き直して確かめてください。'
             : `引き受けられませんでした。${error.message}`;
-        await kintone.showNotification('ERROR', message);
+        if (isMobile) {
+          window.alert(message); // スマートフォンでは showNotification が使えない
+        } else {
+          await kintone.showNotification('ERROR', message);
+        }
         button.disabled = false;
       }
     });
