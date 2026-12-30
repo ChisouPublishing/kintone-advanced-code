@@ -1,0 +1,181 @@
+{
+  "properties": {
+    "お客様名": {
+      "code": "お客様名",
+      "defaultValue": "",
+      "expression": "",
+      "hideExpression": false,
+      "label": "お客様名",
+      "maxLength": "",
+      "minLength": "",
+      "noLabel": false,
+      "required": false,
+      "type": "SINGLE_LINE_TEXT",
+      "unique": false
+    },
+    "カテゴリー": {
+      "code": "カテゴリー",
+      "enabled": false,
+      "label": "カテゴリー",
+      "type": "CATEGORY"
+    },
+    "ステータス": {
+      "code": "ステータス",
+      "enabled": false,
+      "label": "ステータス",
+      "type": "STATUS"
+    },
+    "レコード番号": {
+      "code": "レコード番号",
+      "label": "レコード番号",
+      "noLabel": false,
+      "type": "RECORD_NUMBER"
+    },
+    "件名": {
+      "code": "件名",
+      "defaultValue": "",
+      "expression": "",
+      "hideExpression": false,
+      "label": "件名",
+      "maxLength": "",
+      "minLength": "",
+      "noLabel": false,
+      "required": true,
+      "type": "SINGLE_LINE_TEXT",
+      "unique": false
+    },
+    "作成日時": {
+      "code": "作成日時",
+      "label": "作成日時",
+      "noLabel": false,
+      "type": "CREATED_TIME"
+    },
+    "作成者": {
+      "code": "作成者",
+      "label": "作成者",
+      "noLabel": false,
+      "type": "CREATOR"
+    },
+    "作業者": {
+      "code": "作業者",
+      "enabled": false,
+      "label": "作業者",
+      "type": "STATUS_ASSIGNEE"
+    },
+    "取引先名": {
+      "code": "取引先名",
+      "defaultValue": "",
+      "expression": "",
+      "hideExpression": false,
+      "label": "取引先名",
+      "maxLength": "",
+      "minLength": "",
+      "noLabel": false,
+      "required": false,
+      "type": "SINGLE_LINE_TEXT",
+      "unique": false
+    },
+    "商談ID": {
+      "code": "商談ID",
+      "defaultValue": "",
+      "expression": "",
+      "hideExpression": false,
+      "label": "商談ID",
+      "maxLength": "64",
+      "minLength": "",
+      "noLabel": false,
+      "required": true,
+      "type": "SINGLE_LINE_TEXT",
+      "unique": true
+    },
+    "成立日": {
+      "code": "成立日",
+      "defaultNowValue": false,
+      "defaultValue": "",
+      "label": "成立日",
+      "noLabel": false,
+      "required": false,
+      "type": "DATE",
+      "unique": false
+    },
+    "更新日時": {
+      "code": "更新日時",
+      "label": "更新日時",
+      "noLabel": false,
+      "type": "UPDATED_TIME"
+    },
+    "更新者": {
+      "code": "更新者",
+      "label": "更新者",
+      "noLabel": false,
+      "type": "MODIFIER"
+    },
+    "段階": {
+      "code": "段階",
+      "defaultValue": "受注",
+      "label": "段階",
+      "noLabel": false,
+      "options": {
+        "受注": {
+          "index": "0",
+          "label": "受注"
+        },
+        "完了": {
+          "index": "3",
+          "label": "完了"
+        },
+        "工事の準備": {
+          "index": "1",
+          "label": "工事の準備"
+        },
+        "工事中": {
+          "index": "2",
+          "label": "工事中"
+        }
+      },
+      "required": true,
+      "type": "DROP_DOWN"
+    },
+    "金額": {
+      "code": "金額",
+      "defaultValue": "",
+      "digit": true,
+      "displayScale": "",
+      "label": "金額",
+      "maxValue": "",
+      "minValue": "",
+      "noLabel": false,
+      "required": false,
+      "type": "NUMBER",
+      "unique": false,
+      "unit": "円",
+      "unitPosition": "AFTER"
+    },
+    "顧客コード": {
+      "code": "顧客コード",
+      "label": "顧客コード",
+      "lookup": {
+        "fieldMappings": [
+          {
+            "field": "お客様名",
+            "relatedField": "文字列__1行__0"
+          }
+        ],
+        "filterCond": "",
+        "lookupPickerFields": [
+          "文字列__1行_",
+          "文字列__1行__0"
+        ],
+        "relatedApp": {
+          "app": "7",
+          "code": ""
+        },
+        "relatedKeyField": "文字列__1行_",
+        "sort": "文字列__1行_ asc"
+      },
+      "noLabel": false,
+      "required": false,
+      "type": "SINGLE_LINE_TEXT"
+    }
+  }
+}

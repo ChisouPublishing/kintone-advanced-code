@@ -1,0 +1,61 @@
+{
+  "desktop": {
+    "css": [],
+    "js": [
+      {
+        "file": {
+          "contentType": "text/javascript",
+          "name": "conditional-fields.js",
+          "size": "1859"
+        },
+        "type": "FILE"
+      },
+      {
+        "file": {
+          "contentType": "text/javascript",
+          "name": "auto-lookup.js",
+          "size": "383"
+        },
+        "type": "FILE"
+      },
+      {
+        "file": {
+          "contentType": "text/javascript",
+          "name": "close-request.js",
+          "size": "2184"
+        },
+        "type": "FILE"
+      }
+    ]
+  },
+  "mobile": {
+    "css": [],
+    "js": [
+      {
+        "file": {
+          "contentType": "text/javascript",
+          "name": "conditional-fields.js",
+          "size": "1859"
+        },
+        "type": "FILE"
+      },
+      {
+        "file": {
+          "contentType": "text/javascript",
+          "name": "auto-lookup.js",
+          "size": "383"
+        },
+        "type": "FILE"
+      },
+      {
+        "file": {
+          "contentType": "text/javascript",
+          "name": "close-request.js",
+          "size": "2184"
+        },
+        "type": "FILE"
+      }
+    ]
+  },
+  "scope": "ADMIN"
+}

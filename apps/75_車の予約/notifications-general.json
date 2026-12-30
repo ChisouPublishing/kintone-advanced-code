@@ -1,0 +1,29 @@
+{
+  "notifications": [
+    {
+      "commentAdded": true,
+      "entity": {
+        "code": "更新者",
+        "type": "FIELD_ENTITY"
+      },
+      "fileImported": false,
+      "includeSubs": false,
+      "recordAdded": false,
+      "recordEdited": false,
+      "statusChanged": false
+    },
+    {
+      "commentAdded": true,
+      "entity": {
+        "code": "作成者",
+        "type": "FIELD_ENTITY"
+      },
+      "fileImported": false,
+      "includeSubs": false,
+      "recordAdded": false,
+      "recordEdited": false,
+      "statusChanged": false
+    }
+  ],
+  "notifyToCommenter": true
+}

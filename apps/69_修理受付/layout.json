@@ -1,0 +1,90 @@
+{
+  "layout": [
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "DATE",
+          "code": "受付日",
+          "size": {
+            "width": "160"
+          }
+        },
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "顧客コード",
+          "size": {
+            "width": "230"
+          }
+        },
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "会社名",
+          "size": {
+            "width": "260"
+          }
+        },
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "電話番号",
+          "size": {
+            "width": "190"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "設備の場所",
+          "size": {
+            "width": "230"
+          }
+        },
+        {
+          "type": "MULTI_LINE_TEXT",
+          "code": "依頼内容",
+          "size": {
+            "innerHeight": "100",
+            "width": "620"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "DROP_DOWN",
+          "code": "状況",
+          "size": {
+            "width": "160"
+          }
+        },
+        {
+          "type": "USER_SELECT",
+          "code": "担当者",
+          "size": {
+            "width": "230"
+          }
+        },
+        {
+          "type": "DATE",
+          "code": "対応期限",
+          "size": {
+            "width": "160"
+          }
+        },
+        {
+          "type": "DATE",
+          "code": "作業予定日",
+          "size": {
+            "width": "160"
+          }
+        }
+      ]
+    }
+  ]
+}

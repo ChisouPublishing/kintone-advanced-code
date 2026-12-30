@@ -1,0 +1,24 @@
+{
+  "description": "",
+  "enableBulkDeletion": false,
+  "enableComments": true,
+  "enableDuplicateRecord": true,
+  "enableInlineRecordEditing": true,
+  "enableThumbnails": true,
+  "firstMonthOfFiscalYear": "4",
+  "icon": {
+    "key": "APP39",
+    "type": "PRESET"
+  },
+  "name": "Webからの依頼",
+  "numberPrecision": {
+    "decimalPlaces": "4",
+    "digits": "16",
+    "roundingMode": "HALF_EVEN"
+  },
+  "theme": "WHITE",
+  "titleField": {
+    "code": "回答番号",
+    "selectionMode": "AUTO"
+  }
+}

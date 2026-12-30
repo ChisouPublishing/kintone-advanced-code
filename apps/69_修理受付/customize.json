@@ -1,0 +1,71 @@
+{
+  "desktop": {
+    "css": [
+      {
+        "file": {
+          "contentType": "text/css",
+          "name": "take-charge.css",
+          "size": "331"
+        },
+        "type": "FILE"
+      }
+    ],
+    "js": [
+      {
+        "file": {
+          "contentType": "text/javascript",
+          "name": "overdue-color.js",
+          "size": "1591"
+        },
+        "type": "FILE"
+      },
+      {
+        "file": {
+          "contentType": "text/javascript",
+          "name": "take-charge.js",
+          "size": "2145"
+        },
+        "type": "FILE"
+      },
+      {
+        "file": {
+          "contentType": "text/javascript",
+          "name": "check-before-save.js",
+          "size": "1593"
+        },
+        "type": "FILE"
+      }
+    ]
+  },
+  "mobile": {
+    "css": [
+      {
+        "file": {
+          "contentType": "text/css",
+          "name": "take-charge.css",
+          "size": "331"
+        },
+        "type": "FILE"
+      }
+    ],
+    "js": [
+      {
+        "file": {
+          "contentType": "text/javascript",
+          "name": "take-charge.js",
+          "size": "2145"
+        },
+        "type": "FILE"
+      },
+      {
+        "file": {
+          "contentType": "text/javascript",
+          "name": "check-before-save.js",
+          "size": "1593"
+        },
+        "type": "FILE"
+      }
+    ]
+  },
+  "scope": "ADMIN"
+}

@@ -1,0 +1,91 @@
+{
+  "properties": {
+    "カテゴリー": {
+      "code": "カテゴリー",
+      "enabled": false,
+      "label": "カテゴリー",
+      "type": "CATEGORY"
+    },
+    "ステータス": {
+      "code": "ステータス",
+      "enabled": false,
+      "label": "ステータス",
+      "type": "STATUS"
+    },
+    "レコード番号": {
+      "code": "レコード番号",
+      "label": "レコード番号",
+      "noLabel": false,
+      "type": "RECORD_NUMBER"
+    },
+    "会社名": {
+      "code": "会社名",
+      "defaultValue": "",
+      "expression": "",
+      "hideExpression": false,
+      "label": "会社名",
+      "maxLength": "",
+      "minLength": "",
+      "noLabel": false,
+      "required": true,
+      "type": "SINGLE_LINE_TEXT",
+      "unique": false
+    },
+    "作成日時": {
+      "code": "作成日時",
+      "label": "作成日時",
+      "noLabel": false,
+      "type": "CREATED_TIME"
+    },
+    "作成者": {
+      "code": "作成者",
+      "label": "作成者",
+      "noLabel": false,
+      "type": "CREATOR"
+    },
+    "作業者": {
+      "code": "作業者",
+      "enabled": false,
+      "label": "作業者",
+      "type": "STATUS_ASSIGNEE"
+    },
+    "更新日時": {
+      "code": "更新日時",
+      "label": "更新日時",
+      "noLabel": false,
+      "type": "UPDATED_TIME"
+    },
+    "更新者": {
+      "code": "更新者",
+      "label": "更新者",
+      "noLabel": false,
+      "type": "MODIFIER"
+    },
+    "電話番号": {
+      "code": "電話番号",
+      "defaultValue": "",
+      "expression": "",
+      "hideExpression": false,
+      "label": "電話番号",
+      "maxLength": "",
+      "minLength": "",
+      "noLabel": false,
+      "required": false,
+      "type": "SINGLE_LINE_TEXT",
+      "unique": false
+    },
+    "顧客コード": {
+      "code": "顧客コード",
+      "defaultValue": "",
+      "expression": "",
+      "hideExpression": false,
+      "label": "顧客コード",
+      "maxLength": "64",
+      "minLength": "",
+      "noLabel": false,
+      "required": true,
+      "type": "SINGLE_LINE_TEXT",
+      "unique": true
+    }
+  }
+}
