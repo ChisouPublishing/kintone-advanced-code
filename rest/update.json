@@ -1,0 +1,7 @@
+{
+  "app": 70,
+  "updateKey": { "field": "回答番号", "value": "TEST-0001" },
+  "record": {
+    "確認のメモ": { "value": "電話で確かめた。" }
+  }
+}
