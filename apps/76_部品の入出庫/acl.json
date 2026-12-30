@@ -1,0 +1,32 @@
+{
+  "rights": [
+    {
+      "appEditable": true,
+      "entity": {
+        "code": null,
+        "type": "CREATOR"
+      },
+      "includeSubs": false,
+      "recordAddable": true,
+      "recordDeletable": true,
+      "recordEditable": true,
+      "recordExportable": true,
+      "recordImportable": true,
+      "recordViewable": true
+    },
+    {
+      "appEditable": false,
+      "entity": {
+        "code": "everyone",
+        "type": "GROUP"
+      },
+      "includeSubs": false,
+      "recordAddable": true,
+      "recordDeletable": true,
+      "recordEditable": true,
+      "recordExportable": false,
+      "recordImportable": false,
+      "recordViewable": true
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "layout": [
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "件名",
+          "size": {
+            "width": "420"
+          }
+        },
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "商談ID",
+          "size": {
+            "width": "240"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "取引先名",
+          "size": {
+            "width": "260"
+          }
+        },
+        {
+          "type": "NUMBER",
+          "code": "金額",
+          "size": {
+            "width": "180"
+          }
+        },
+        {
+          "type": "DATE",
+          "code": "成立日",
+          "size": {
+            "width": "160"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "顧客コード",
+          "size": {
+            "width": "230"
+          }
+        },
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "お客様名",
+          "size": {
+            "width": "260"
+          }
+        },
+        {
+          "type": "DROP_DOWN",
+          "code": "段階",
+          "size": {
+            "width": "180"
+          }
+        }
+      ]
+    }
+  ]
+}

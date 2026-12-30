@@ -1,0 +1,37 @@
+{
+  "layout": [
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "DATE",
+          "code": "予定日",
+          "size": {
+            "width": "150"
+          }
+        },
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "顧客コード",
+          "size": {
+            "width": "220"
+          }
+        },
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "会社名",
+          "size": {
+            "width": "300"
+          }
+        },
+        {
+          "type": "DROP_DOWN",
+          "code": "状況",
+          "size": {
+            "width": "130"
+          }
+        }
+      ]
+    }
+  ]
+}

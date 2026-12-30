@@ -1,0 +1,131 @@
+{
+  "properties": {
+    "カテゴリー": {
+      "code": "カテゴリー",
+      "enabled": false,
+      "label": "カテゴリー",
+      "type": "CATEGORY"
+    },
+    "ステータス": {
+      "code": "ステータス",
+      "enabled": false,
+      "label": "ステータス",
+      "type": "STATUS"
+    },
+    "メモ": {
+      "code": "メモ",
+      "defaultValue": "",
+      "expression": "",
+      "hideExpression": false,
+      "label": "メモ",
+      "maxLength": "",
+      "minLength": "",
+      "noLabel": false,
+      "required": false,
+      "type": "SINGLE_LINE_TEXT",
+      "unique": false
+    },
+    "レコード番号": {
+      "code": "レコード番号",
+      "label": "レコード番号",
+      "noLabel": false,
+      "type": "RECORD_NUMBER"
+    },
+    "作成日時": {
+      "code": "作成日時",
+      "label": "作成日時",
+      "noLabel": false,
+      "type": "CREATED_TIME"
+    },
+    "作成者": {
+      "code": "作成者",
+      "label": "作成者",
+      "noLabel": false,
+      "type": "CREATOR"
+    },
+    "作業者": {
+      "code": "作業者",
+      "enabled": false,
+      "label": "作業者",
+      "type": "STATUS_ASSIGNEE"
+    },
+    "区分": {
+      "align": "HORIZONTAL",
+      "code": "区分",
+      "defaultValue": "入庫",
+      "label": "区分",
+      "noLabel": false,
+      "options": {
+        "入庫": {
+          "index": "0",
+          "label": "入庫"
+        },
+        "出庫": {
+          "index": "1",
+          "label": "出庫"
+        }
+      },
+      "required": true,
+      "type": "RADIO_BUTTON"
+    },
+    "数": {
+      "code": "数",
+      "defaultValue": "",
+      "digit": false,
+      "displayScale": "",
+      "label": "数",
+      "maxValue": "",
+      "minValue": "1",
+      "noLabel": false,
+      "required": true,
+      "type": "NUMBER",
+      "unique": false,
+      "unit": "",
+      "unitPosition": "BEFORE"
+    },
+    "日付": {
+      "code": "日付",
+      "defaultNowValue": true,
+      "defaultValue": "",
+      "label": "日付",
+      "noLabel": false,
+      "required": true,
+      "type": "DATE",
+      "unique": false
+    },
+    "更新日時": {
+      "code": "更新日時",
+      "label": "更新日時",
+      "noLabel": false,
+      "type": "UPDATED_TIME"
+    },
+    "更新者": {
+      "code": "更新者",
+      "label": "更新者",
+      "noLabel": false,
+      "type": "MODIFIER"
+    },
+    "部品": {
+      "code": "部品",
+      "defaultValue": "リモコン基板",
+      "label": "部品",
+      "noLabel": false,
+      "options": {
+        "ドレンホース": {
+          "index": "1",
+          "label": "ドレンホース"
+        },
+        "フィルター": {
+          "index": "2",
+          "label": "フィルター"
+        },
+        "リモコン基板": {
+          "index": "0",
+          "label": "リモコン基板"
+        }
+      },
+      "required": true,
+      "type": "DROP_DOWN"
+    }
+  }
+}

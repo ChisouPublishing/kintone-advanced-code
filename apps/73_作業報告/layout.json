@@ -1,0 +1,95 @@
+{
+  "layout": [
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "NUMBER",
+          "code": "受付番号",
+          "size": {
+            "width": "220"
+          }
+        },
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "会社名",
+          "size": {
+            "width": "260"
+          }
+        },
+        {
+          "type": "DATE",
+          "code": "作業日",
+          "size": {
+            "width": "150"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "MULTI_LINE_TEXT",
+          "code": "依頼内容",
+          "size": {
+            "innerHeight": "90",
+            "width": "560"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "RADIO_BUTTON",
+          "code": "作業の結果",
+          "size": {
+            "width": "280"
+          }
+        },
+        {
+          "type": "DROP_DOWN",
+          "code": "確認",
+          "size": {
+            "width": "150"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "DATE",
+          "code": "次回の予定日",
+          "size": {
+            "width": "160"
+          }
+        },
+        {
+          "type": "MULTI_LINE_TEXT",
+          "code": "続く理由",
+          "size": {
+            "innerHeight": "90",
+            "width": "420"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "MULTI_LINE_TEXT",
+          "code": "報告",
+          "size": {
+            "innerHeight": "90",
+            "width": "560"
+          }
+        }
+      ]
+    }
+  ]
+}

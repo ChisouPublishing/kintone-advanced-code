@@ -1,0 +1,49 @@
+{
+  "layout": [
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "DROP_DOWN",
+          "code": "使うもの",
+          "size": {
+            "width": "180"
+          }
+        },
+        {
+          "type": "DATETIME",
+          "code": "開始",
+          "size": {
+            "width": "230"
+          }
+        },
+        {
+          "type": "DATETIME",
+          "code": "終了",
+          "size": {
+            "width": "230"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "使う人",
+          "size": {
+            "width": "200"
+          }
+        },
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "行き先",
+          "size": {
+            "width": "300"
+          }
+        }
+      ]
+    }
+  ]
+}

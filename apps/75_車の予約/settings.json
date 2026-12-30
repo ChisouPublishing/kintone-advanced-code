@@ -1,0 +1,24 @@
+{
+  "description": "",
+  "enableBulkDeletion": false,
+  "enableComments": true,
+  "enableDuplicateRecord": true,
+  "enableInlineRecordEditing": true,
+  "enableThumbnails": true,
+  "firstMonthOfFiscalYear": "4",
+  "icon": {
+    "key": "APP39",
+    "type": "PRESET"
+  },
+  "name": "車の予約（練習用）",
+  "numberPrecision": {
+    "decimalPlaces": "4",
+    "digits": "16",
+    "roundingMode": "HALF_EVEN"
+  },
+  "theme": "WHITE",
+  "titleField": {
+    "code": "使う人",
+    "selectionMode": "AUTO"
+  }
+}

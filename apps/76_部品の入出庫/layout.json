@@ -1,0 +1,49 @@
+{
+  "layout": [
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "DATE",
+          "code": "日付",
+          "size": {
+            "width": "150"
+          }
+        },
+        {
+          "type": "DROP_DOWN",
+          "code": "部品",
+          "size": {
+            "width": "200"
+          }
+        },
+        {
+          "type": "RADIO_BUTTON",
+          "code": "区分",
+          "size": {
+            "width": "200"
+          }
+        },
+        {
+          "type": "NUMBER",
+          "code": "数",
+          "size": {
+            "width": "120"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ROW",
+      "fields": [
+        {
+          "type": "SINGLE_LINE_TEXT",
+          "code": "メモ",
+          "size": {
+            "width": "400"
+          }
+        }
+      ]
+    }
+  ]
+}

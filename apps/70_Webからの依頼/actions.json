@@ -1,0 +1,36 @@
+{
+  "actions": {
+    "受付へ写す": {
+      "destApp": {
+        "app": "69",
+        "code": ""
+      },
+      "entities": [
+        {
+          "code": "everyone",
+          "type": "GROUP"
+        }
+      ],
+      "filterCond": "確認の状況 in (\"未確認\") and 顧客コード != \"\"",
+      "index": "0",
+      "mappings": [
+        {
+          "destField": "顧客コード",
+          "srcField": "顧客コード",
+          "srcType": "FIELD"
+        },
+        {
+          "destField": "設備の場所",
+          "srcField": "設備の場所",
+          "srcType": "FIELD"
+        },
+        {
+          "destField": "依頼内容",
+          "srcField": "依頼内容",
+          "srcType": "FIELD"
+        }
+      ],
+      "name": "受付へ写す"
+    }
+  }
+}
