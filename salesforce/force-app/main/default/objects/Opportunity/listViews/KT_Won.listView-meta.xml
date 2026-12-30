@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KT_Won</fullName>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>KT_AnkenNo__c</columns>
+    <columns>KT_Result__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>KT_Send__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Kintone へ送る商談</label>
+</ListView>

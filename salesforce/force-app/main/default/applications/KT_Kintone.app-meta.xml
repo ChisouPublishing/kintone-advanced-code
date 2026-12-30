@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <defaultLandingTab>standard-Opportunity</defaultLandingTab>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>true</isNavPersonalizationDisabled>
+    <label>Kintone 連携</label>
+    <navType>Standard</navType>
+    <tabs>standard-Opportunity</tabs>
+    <tabs>KT_Repair__c</tabs>
+    <tabs>KT_WebhookLog__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

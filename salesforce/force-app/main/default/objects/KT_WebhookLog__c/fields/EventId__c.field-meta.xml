@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EventId__c</fullName>
+    <label>知らせの番号</label>
+    <type>Text</type><length>100</length><externalId>true</externalId><unique>true</unique><caseSensitive>false</caseSensitive>
+</CustomField>
