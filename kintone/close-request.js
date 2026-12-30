@@ -21,8 +21,12 @@
     });
   };
 
-  // 小窓で知らせ、「OK」が押されるまで待つ
-  const tell = async (message) => {
+  // 小窓で知らせ、「OK」が押されるまで待つ。スマートフォンでは createDialog が使えない
+  const tell = async (message, isMobile) => {
+    if (isMobile) {
+      window.alert(message);
+      return;
+    }
     const body = document.createElement('p');
     body.textContent = message;
     body.style.margin = '16px 24px';
@@ -52,7 +56,8 @@
         await closeRequest(record.受付番号.value);
       } catch (error) {
         await tell(
-          `報告は保存しました。受付 ${record.受付番号.value} は完了にできませんでした。${error.message}`
+          `報告は保存しました。受付 ${record.受付番号.value} は完了にできませんでした。${error.message}`,
+          event.type.startsWith('mobile.')
         );
       }
       return event;
